@@ -1,0 +1,51 @@
+﻿applicant_id;loan_amount;purpose;sub_grade;interest_rate;annual_income;dti;income_verification;years_in_job;home_ownership;fico_score;credit_history_years;open_accounts;total_accounts;card_balance;credit_limit_used;inquiries_6m;late_payments_2y;public_records
+APP-001;20000;Debt consolidation;B4;11,44;70000;19,49;Not verified;10+;Mortgage;730;18,1629;9;15;10305;67,8;1;0;0
+APP-002;8000;Debt consolidation;C1;12,74;78000;23,37;Income verified;6;Mortgage;675;10,3381;11;25;13170;59,1;0;0;0
+APP-003;6000;Debt consolidation;B3;10,42;39272,3008;13,54;Source verified;3;Mortgage;660;12;11;20;3490;89,5;1;1;0
+APP-004;5000;Credit card payoff;D3;19,03;36000;8,5;Source verified;0;Rents;665;9,6674;15;15;3847;65,2;1;0;0
+APP-005;12000;Major purchase;B3;10,42;150000;13,27;Source verified;10+;Mortgage;675;22,1684;9;37;418;6,4;1;0;1
+APP-006;10000;Other;C4;15,05;31048;25,05;Income verified;2;Mortgage;660;15,6632;13;47;20746;57,2;1;1;0
+APP-007;6400;Other;C3;13,99;25000;15,99;Not verified;4;Rents;670;9,9247;14;20;13497;43;2;0;0
+APP-008;8500;Home improvement;C3;14,08;32000;26,59;Source verified;3;Mortgage;660;27,6632;9;23;4656;45,6;1;1;2
+APP-009;4075;Debt consolidation;G3;30,89;32000;26,07;Income verified;10+;Owns outright;660;11,5811;9;17;7134;67,3;0;1;2
+APP-010;5000;Debt consolidation;D4;20;55000;29,3;Not verified;3;Rents;660;14,0862;10;33;13982;82;0;0;1
+APP-011;2500;Credit card payoff;D5;21,45;20000;46,22;Income verified;unknown;Mortgage;660;5,1663;13;17;2860;19,1;2;0;0
+APP-012;12000;Home improvement;C4;15,05;42000;17,17;Not verified;10+;Owns outright;690;39,666;11;20;486;4,5;0;1;3
+APP-013;14700;Debt consolidation;D5;21,45;46000;25,62;Income verified;5;Rents;660;6,2505;13;15;5238;44,4;2;1;0
+APP-014;5400;Credit card payoff;C1;12,74;8000;31,08;Not verified;unknown;Rents;685;4;6;6;5690;51,3;0;0;0
+APP-015;35000;Debt consolidation;A1;5,32;80000;44,67;Source verified;8;Rents;730;33,0842;14;14;33694;53,8;0;0;0
+APP-016;5575;Credit card payoff;A4;7,35;68000;9,8;Income verified;10+;Rents;700;20,9993;5;16;5001;32,3;0;0;0
+APP-017;40000;Debt consolidation;B5;11,99;250000;8,34;Source verified;2;Mortgage;690;18,0014;15;37;78753;77,7;0;0;0
+APP-018;5000;Debt consolidation;A1;5,32;50000;14,5;Not verified;0;Rents;780;11,5811;20;37;5422;11,7;0;0;0
+APP-019;20000;Debt consolidation;C2;13,59;59000;16,8;Income verified;5;Mortgage;660;8,4189;10;13;12372;71,9;1;0;1
+APP-020;7200;Major purchase;B4;10,91;33140;30,89;Income verified;unknown;Rents;690;12,3285;15;20;17514;38,4;0;0;1
+APP-021;12000;Debt consolidation;C4;14,99;83000;28,64;Source verified;10+;Rents;670;16,4956;7;15;19473;97,9;0;0;0
+APP-022;33000;Debt consolidation;D2;17,99;67423;31,15;Source verified;10+;Mortgage;685;21,5003;18;33;38712;75,8;0;0;0
+APP-023;20400;Debt consolidation;D3;18,99;60000;22,18;Source verified;7;Rents;670;15,499;7;17;16850;70,5;1;0;2
+APP-024;18000;Other;E1;22,74;84000;28,81;Income verified;1;Rents;700;5,9165;22;24;30232;40,3;1;0;0
+APP-025;8000;Major purchase;D1;17,09;32000;10,02;Source verified;0;Rents;670;3,833;5;8;149;3;1;0;0
+APP-026;15500;Credit card payoff;D1;16,99;44500;33,44;Source verified;5;Rents;660;9,6674;16;19;14445;92,6;0;0;0
+APP-027;2000;Credit card payoff;B3;10,42;42000;16,77;Source verified;unknown;Rents;705;18,4203;6;18;1399;28,6;0;0;0
+APP-028;6000;Debt consolidation;C5;16,02;48000;18,2;Income verified;unknown;Mortgage;695;10,9185;15;19;8959;34,3;0;0;0
+APP-029;13000;Debt consolidation;C1;12,62;45000;10,77;Source verified;10+;Rents;715;3,0828;4;5;5436;37,2;1;0;0
+APP-030;16500;Debt consolidation;C1;12,62;46000;27,37;Income verified;10+;Mortgage;680;25,1663;6;15;9153;72,1;0;1;0
+APP-031;20000;Medical costs;C1;12,74;100000;14,41;Not verified;5;Mortgage;660;10,0014;7;15;7527;58,3;0;0;0
+APP-032;2100;Vacation;A5;7,99;67000;18,41;Source verified;2;Rents;690;14,245;10;42;6379;51,4;1;0;0
+APP-033;5000;Debt consolidation;C1;12,62;26028;26,65;Not verified;3;Rents;670;24,9172;8;14;3486;39,6;0;1;0
+APP-034;14000;Moving;D2;17,99;75000;14,34;Income verified;10+;Rents;660;15,833;20;36;13437;38,1;1;0;1
+APP-035;15000;Debt consolidation;C1;12,62;50000;28,04;Not verified;2;Rents;745;18,2533;13;25;5701;19;1;0;0
+APP-036;10000;Debt consolidation;C5;16,02;57000;39,92;Source verified;10+;Mortgage;710;16;27;52;9822;11,2;2;1;0
+APP-037;10000;Other;E5;26,3;36000;8,57;Source verified;5;Rents;695;8;3;3;8694;64,4;0;0;0
+APP-038;16500;Debt consolidation;D4;19,99;40000;17,76;Source verified;10+;Rents;725;13,5058;10;14;5845;19;0;0;0
+APP-039;8000;Debt consolidation;C1;12,62;25000;26,1;Income verified;unknown;Owns outright;695;16,0821;6;22;3519;22;2;0;0
+APP-040;15000;Debt consolidation;C3;14,08;34500;31,51;Source verified;1;Rents;665;11,0856;12;21;9991;38,9;2;1;1
+APP-041;20000;Debt consolidation;B5;11,99;22000;2,53;Income verified;unknown;Rents;795;31,5866;3;5;416;6,9;0;0;0
+APP-042;8000;Other;B4;10,91;65500;30,96;Income verified;10+;Mortgage;755;32,0849;27;41;39706;5,5;0;0;0
+APP-043;9000;Debt consolidation;B5;11,49;34000;21,5;Income verified;10+;Mortgage;680;23,0773;9;17;5484;59,6;0;0;0
+APP-044;6000;Debt consolidation;B3;10,42;58000;25,68;Not verified;2;Mortgage;750;10,4203;9;26;1674;15,1;0;0;0
+APP-045;7500;Debt consolidation;B4;10,91;84000;8,96;Source verified;10+;Rents;670;6,1684;6;8;9589;82;1;0;1
+APP-046;7000;Credit card payoff;C2;13,59;24000;29;Source verified;0;Rents;700;9,4182;8;15;13460;56,6;0;0;0
+APP-047;10000;Debt consolidation;B1;9,44;32000;4,01;Not verified;unknown;Rents;790;17,8344;10;15;779;5,4;1;0;0
+APP-048;6000;Debt consolidation;C4;15,05;37000;23,35;Income verified;10+;Mortgage;670;16,9993;13;22;16040;61,5;0;0;0
+APP-049;15000;Credit card payoff;C4;14,99;61000;13,14;Income verified;4;Rents;670;11,0007;20;23;19061;54;2;1;0
+APP-050;14925;Debt consolidation;D3;19,03;50000;30,96;Income verified;unknown;Rents;675;25,6646;17;46;15055;49;1;0;0

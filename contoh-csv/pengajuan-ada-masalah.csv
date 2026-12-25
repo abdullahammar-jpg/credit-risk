@@ -1,0 +1,16 @@
+﻿applicant_id,loan_amount,purpose,sub_grade,interest_rate,annual_income,dti,income_verification,years_in_job,home_ownership,fico_score,credit_history_years,open_accounts,total_accounts,card_balance,credit_limit_used,inquiries_6m,late_payments_2y,public_records
+APP-051,18000,Debt consolidation,C5,16.02,28000,18.69,Not verified,unknown,Rents,710,13.3361,6,12,7271,35.6,0,0,1
+APP-052,10000,Debt consolidation,D3,18.99,30600,32.51,Income verified,unknown,Rents,715,18.2533,5,10,8949,98.3,0,0,0
+APP-053,18000,Debt consolidation,D4,20,,23.37,Income verified,0,Rents,670,12.0849,44,68,14636,41.5,2,1,0
+APP-054,6000,Debt consolidation,C2,13.59,11520,16.88,Income verified,unknown,Rents,665,19.6687,10,21,4430,39.9,1,0,0
+APP-055,10000,Debt consolidation,C3,14.08,40000,10.92,Income verified,unknown,Owns outright,700,42.6667,4,21,0,0,1,0,0
+APP-056,6000,Credit card payoff,B5,11.99,60000,13.76,Not verified,4,Rents,640,11.666,9,27,5805,32.6,0,0,0
+APP-057,10000,Debt consolidation,A2,7.07,45000,7.49,Source verified,0,Mortgage,770,17.7495,16,33,14544,30.2,0,0,0
+APP-058,5000,Boat,B1,9.44,95000,15.42,Not verified,10+,Mortgage,660,16.501,18,25,9662,35.7,0,0,0
+APP-059,8000,Debt consolidation,A2,7.07,59280,29.7,Not verified,3,Mortgage,770,10.7488,15,17,7143,32.3,0,0,0
+APP-060,14000,Debt consolidation,C2,13.59,72306.6484,n/a,Income verified,12,Rents,680,9.1663,10,27,9696,43.5,0,0,0
+APP-061,5000,Debt consolidation,C3,14.08,50000,26.52,Not verified,1,Rents,690,10.0014,12,16,6023,40.2,1,0,0
+APP-062,20000,Debt consolidation,C2,13.59,67000,24.65,Income verified,8,Rents,665,33.7495,15,43,12217,58.5,1,7,0
+APP-062,5000,Other,C4,14.99,17000,16.38,Source verified,2,Mortgage,665,21.2485,11,27,5064,32.3,0,0,1
+APP-064,13250,Debt consolidation,E4,25.49,39000,13.63,Income verified,10+,Rents,690,18.8337,5,7,11182,69,0,0,0
+APP-065,7800,Debt consolidation,D4,19.99,23000,23.85,Income verified,1,Rents,670,15.4141,8,18,8955,82.9,0,0,0
