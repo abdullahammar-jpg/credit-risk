@@ -122,6 +122,8 @@
 .penutup { position: relative; min-height: 70svh; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; padding: clamp(3.5rem, 8vw, 6.5rem) var(--tepi); background: var(--pink); }
 .penutup h2 { max-width: 14ch; font-size: clamp(2.5rem, 6.4vw, 5.25rem); font-weight: 800; letter-spacing: -0.04em; line-height: .98; }
 .kaki { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 3rem; padding: 2rem var(--tepi); background: var(--malam); color: #dfd6c4; --fokus: var(--pasir); }
+.kaki ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; }
+.kaki ul a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; font-weight: 550; text-decoration: none; transition: color .15s; } .kaki ul a:hover { color: #ff9cab; }
 
 @media (max-width: 47.99rem) {
   .kepala nav, .batang-nilai { display: none; }

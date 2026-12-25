@@ -1,5 +1,5 @@
 import { ekonomi, INTERVAL } from './ekonomi'
-import { kelompokkan } from './faktor'
+import { kelompokkan, kolomBerisiko } from './faktor'
 import { buatFitur, cicilanBulanan } from './fitur'
 import type { BerkasModel, Hasil, Isian, Jalur, Konstanta, Metrik, Model } from './jenis'
 import { kontribusi, margin, peluang } from './pohon'
@@ -27,7 +27,7 @@ export function cariPembanding(pd12: number, { desil }: Metrik): Hasil['pembandi
   return { dari: i === 0 ? 0 : desil[i - 1].sampaiPd, sampai: i === akhir ? null : desil[i].sampaiPd, macet: desil[i].macet }
 }
 
-export type HasilRingkas = Omit<Hasil, 'menaikkan' | 'menurunkan'>
+export type HasilRingkas = Omit<Hasil, 'menaikkan' | 'menurunkan' | 'berisiko'>
 
 /** Tanpa alasan, sekitar lima kali lebih cepat. Dipakai untuk menilai banyak pengajuan. */
 export function nilaiRingkas(isian: Isian, berkas: BerkasModel): HasilRingkas {
@@ -36,9 +36,11 @@ export function nilaiRingkas(isian: Isian, berkas: BerkasModel): HasilRingkas {
 
 export function nilai(isian: Isian, berkas: BerkasModel): Hasil {
   const x = buatFitur(isian, berkas.konstanta)
-  const faktor = kelompokkan(berkas.model, kontribusiAwal(berkas.model, x)).filter((f) => Math.abs(f.nilai) >= FAKTOR_TERKECIL)
+  const andil = kontribusiAwal(berkas.model, x)
+  const faktor = kelompokkan(berkas.model, andil).filter((f) => Math.abs(f.nilai) >= FAKTOR_TERKECIL)
   return {
     ...hitung(x, isian, berkas),
+    berisiko: kolomBerisiko(berkas.model, andil),
     menaikkan: faktor.filter((f) => f.nilai > 0).sort((a, b) => b.nilai - a.nilai).slice(0, 3),
     menurunkan: faktor.filter((f) => f.nilai < 0).sort((a, b) => a.nilai - b.nilai).slice(0, 3),
   }

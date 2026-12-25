@@ -1,10 +1,11 @@
 import type { CSSProperties, Ref } from 'react'
 import { dolar, persen } from '../format'
+import { FAKTOR_SEDANG } from '../risiko/faktor'
 import type { BerkasModel, Faktor, Hasil, Jalur, Konstanta } from '../risiko/jenis'
 import { IkonJalur, JALUR } from '../umum/jalur'
 import { SeratusTitik } from '../umum/SeratusTitik'
 import { Sutra } from '../umum/Sutra'
-import { LANGKAH, type Formulir } from './kolom'
+import { LANGKAH, SEMUA_KOLOM, type Formulir, type NamaKolom } from './kolom'
 import { tulis, type PembacaAngka, type Pesan } from './validasi'
 
 interface Sifat {
@@ -33,7 +34,7 @@ export function LayarHasil({ ref, hasil, berkas, gagal, diam, formulir, peringat
           <button className="tombol tombol-hijau" type="button" onClick={ulangi}>Try again</button>
         </div>
       ) : <div className="hasil-pesan"><h2>Loading the model…</h2></div>}
-      <Ringkasan formulir={formulir} peringatan={peringatan} sunting={sunting} baca={baca} />
+      <Ringkasan formulir={formulir} peringatan={peringatan} sunting={sunting} baca={baca} berisiko={hasil?.berisiko} />
     </section>
   )
 }
@@ -96,27 +97,36 @@ function Rincian({ hasil, berkas, diam, penanda }: { hasil: Hasil; berkas: Berka
   )
 }
 
-function Ringkasan({ formulir, peringatan, sunting, baca }: Pick<Sifat, 'formulir' | 'peringatan' | 'sunting' | 'baca'>) {
+function Ringkasan({ formulir, peringatan, sunting, baca, berisiko = [] }: Pick<Sifat, 'formulir' | 'peringatan' | 'sunting' | 'baca'> & { berisiko?: NamaKolom[] }) {
+  const jarang = SEMUA_KOLOM.filter((k) => peringatan[k.nama])
   return (
     <div className="hasil-bagian ringkasan">
       <h3>Application details</h3>
-      <div className="ringkasan-kisi">
-        {LANGKAH.map((l, i) => (
-          <div key={l.judul}>
-            <div className="ringkasan-judul">
-              <h4>{l.judul}</h4>
-              {sunting && <button type="button" onClick={() => sunting(i)}>Edit<span className="sr"> {l.judul}</span></button>}
-            </div>
-            <dl>
-              {l.kolom.map((k) => (
-                <div key={k.nama}>
-                  <dt>{k.label}</dt><dd>{tulis(k, formulir[k.nama], baca)}</dd>
-                  {peringatan[k.nama] && <dd className="ringkasan-peringatan">{peringatan[k.nama]}</dd>}
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
+      <div className="lembar">
+        <div className="lembar-kisi">
+          {LANGKAH.map((l, i) => (
+            <section key={l.judul} className="lembar-grup">
+              <div className="lembar-judul">
+                <h4>{l.judul}</h4>
+                {sunting && <button type="button" onClick={() => sunting(i)}>Edit<span className="sr"> {l.judul}</span></button>}
+              </div>
+              <dl>
+                {l.kolom.map((k) => (
+                  <div key={k.nama} className={`sel-${k.nama}`}>
+                    <dt>{k.label}</dt>
+                    <dd>{berisiko.includes(k.nama) ? <mark title="Raises risk">{tulis(k, formulir[k.nama], baca)}<span className="sr">, raises risk</span></mark> : tulis(k, formulir[k.nama], baca)}{peringatan[k.nama] && <span className="lembar-tanda">Unusual</span>}</dd>
+                  </div>
+                ))}
+                {i === 0 && <div><dt>Term</dt><dd>36 months</dd></div>}
+              </dl>
+            </section>
+          ))}
+        </div>
+        {jarang.length > 0 && (
+          <ul className="lembar-catatan">
+            {jarang.map((k) => <li key={k.nama}><strong>{k.label}</strong> {peringatan[k.nama]}</li>)}
+          </ul>
+        )}
       </div>
     </div>
   )
@@ -169,7 +179,7 @@ function Piringan({ jalur, letak }: { jalur: Jalur; letak: number }) {
   )
 }
 
-const kekuatan = (v: number) => (Math.abs(v) >= 0.3 ? 'strong' : Math.abs(v) >= 0.1 ? 'moderate' : 'slight')
+const kekuatan = (v: number) => (Math.abs(v) >= 0.3 ? 'strong' : Math.abs(v) >= FAKTOR_SEDANG ? 'moderate' : 'slight')
 
 function Daftar({ judul, arah, faktor }: { judul: string; arah: 'naik' | 'turun'; faktor: Faktor[] }) {
   return (

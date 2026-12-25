@@ -131,13 +131,49 @@
 .hasil-nyata { max-width: 30ch; margin-top: 1.25rem; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.35; letter-spacing: -.015em; }
 .hasil-nyata strong { font-weight: 700; }
 
-.ringkasan-kisi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.75rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2rem; }
-.ringkasan-judul { min-height: 2.75rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--tinta); }
-.ringkasan h4 { margin: 0; font-size: 1.25rem; font-weight: 650; }
-.ringkasan-judul button { min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none; color: var(--hijau-tua); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
-.ringkasan dl > div { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--garis); }
-.ringkasan dd { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.ringkasan .ringkasan-peringatan { grid-column: 1 / -1; padding-left: .7rem; border-left: 3px solid var(--hijau); text-align: left; font-size: .9375rem; font-weight: 400; line-height: 1.4; }
+/* Lembar pengajuan: satu kisi untuk semua kelompok, jadi kolomnya sejajar dan tiap baris penuh. */
+.lembar { container-type: inline-size; margin-top: 2rem; border-radius: 1.75rem; overflow: hidden; background: #fffdf8; box-shadow: 0 0 0 1px var(--garis); }
+.lembar-kisi { --sisi: 1.25rem; display: grid; }
+.lembar-grup { display: flex; flex-direction: column; padding: 1rem var(--sisi) 1.75rem; } .lembar-grup:nth-child(n + 4) { border-top: 1px solid var(--garis); }
+.lembar-grup:nth-child(-n + 2) { --fokus: var(--pasir); background: var(--tinta); color: var(--pasir-terang); }
+/* Menutup celah sehelai rambut di antara dua bagian gelap. */
+.lembar-grup:nth-child(2) { box-shadow: -1px -1px 0 var(--tinta); }
+.lembar-judul { display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; }
+.lembar h4 { margin: 0; font-size: 1.125rem; font-weight: 650; }
+.lembar-judul button { min-height: 2.75rem; padding: 0 .9rem; border: 0; border-radius: 99px; background: none; color: var(--hijau-tua); font-weight: 600; cursor: pointer; transition: background-color .15s; }
+.lembar-judul button:hover { background: var(--pasir); }
+.lembar-grup:nth-child(-n + 2) button { color: var(--hijau-muda); } .lembar-grup:nth-child(-n + 2) button:hover { background: #343927; }
+.lembar dl { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: .75rem; }
+/* Nilai di atas label. Urutan bacanya tetap label dulu. */
+.lembar dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .2rem; }
+.lembar dt { font-size: .9375rem; } .lembar dd { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lembar-grup:nth-child(-n + 2) dt { color: #c9c2ae; } .lembar-grup:nth-child(-n + 2) dl > div { justify-content: flex-start; }
+.lembar .sel-loan_amnt, .lembar .sel-verification_status, .lembar .sel-pub_rec { grid-column: 1 / -1; }
+.lembar .sel-loan_amnt dd { font-size: 2.75rem; font-weight: 650; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+/* Data yang menaikkan risiko: teks satin, senada dengan piringan putusan. */
+.lembar mark { background: linear-gradient(105deg, #8f1d38, #c9304f 38%, #a3213f 62%, #c42d4c) text; color: transparent; font-weight: 700; }
+.lembar-grup:nth-child(-n + 2) mark { background-image: linear-gradient(105deg, #ff8fa1, #ffe1e5 34%, #ff9cab 58%, #ffc9d0); }
+@media (forced-colors: active) { .lembar mark { color: MarkText; } }
+.lembar-tanda { padding: .05rem .65rem; border-radius: 99px; background: linear-gradient(112deg, #ffc9d1, #ffeef0 45%, #ffd3d9); color: #7d1629; font-size: .875rem; font-weight: 550; letter-spacing: 0; }
+.lembar-catatan { list-style: none; margin: 0; padding: 1.1rem 1.25rem; border-top: 1px solid var(--garis); background: linear-gradient(112deg, #fbdfe2, #fff3f3 45%, #fce4e7); font-size: .9375rem; } .lembar-catatan li + li { margin-top: .4rem; }
+.lembar-catatan strong { margin-right: .35rem; color: var(--pink-tua); font-weight: 650; }
+@container (min-width: 34rem) {
+  .lembar-kisi { --sisi: 1.75rem; } .lembar-catatan { padding-inline: 1.75rem; }
+  .lembar dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lembar .sel-loan_amnt, .lembar .sel-verification_status, .lembar .sel-pub_rec { grid-column: auto; }
+  .lembar .sel-open_acc { grid-column-start: 1; }
+}
+@container (min-width: 54rem) {
+  /* 60cqw - .25rem = tepi 2rem + tiga kolom + dua setengah celah, jadi kolomnya sejajar dengan baris lima kolom di bawahnya. */
+  .lembar-kisi { --sisi: 2rem; grid-template-columns: calc(60cqw - .25rem) minmax(0, 1fr); } .lembar-catatan { padding-inline: 2rem; }
+  .lembar-grup { grid-column: 1 / -1; padding-block: 1.25rem 2rem; }
+  .lembar-grup:nth-child(-n + 4):nth-child(odd) { grid-column: 1; padding-right: .75rem; } .lembar-grup:nth-child(-n + 4):nth-child(even) { grid-column: 2; padding-left: .75rem; }
+  .lembar-grup:nth-child(4) { border-top: 0; }
+  .lembar-grup:nth-child(-n + 4):nth-child(even) dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lembar-grup:nth-child(n + 5) dl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lembar .sel-open_acc { grid-column-start: auto; }
+  .lembar .sel-loan_amnt dd { font-size: clamp(2rem, 4.2cqw, 2.75rem); }
+}
 
 @media (max-width: 29.99rem) {
   .kal-bawah .tombol-hijau { flex: 1; min-width: 0; }

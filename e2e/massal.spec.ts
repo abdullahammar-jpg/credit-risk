@@ -41,6 +41,7 @@ test('dari kalkulator ke CSV, coba contoh, buka satu pengajuan, lalu kembali', a
   await expect(page.locator('.hasil-penanda')).toHaveText('Applicant Bimo')
   await expect(page.locator('.hasil-utama')).toContainText('5.3%') // sama dengan kalkulator
   await expect(page.locator('.ringkasan')).toContainText('13.59%')
+  await expect(page.locator('.lembar mark')).toHaveText([/^C2/, /^13\.59%/, /^23%/])
   await expect(page.getByRole('button', { name: 'Edit' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Back to list' }).click()
   await expect(page.getByRole('button', { name: 'Bimo' })).toBeFocused()

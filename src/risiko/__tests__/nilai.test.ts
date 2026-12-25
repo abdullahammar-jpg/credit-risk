@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { BerkasModel, Isian, Jalur } from '../jenis'
 import { buatFitur } from '../fitur'
-import { kelompokkan } from '../faktor'
+import { CONTOH } from '../../kalkulator/contoh'
+import { periksa } from '../../kalkulator/validasi'
+import { FAKTOR_SEDANG, kelompokkan, kolomBerisiko } from '../faktor'
 import { cariPembanding, kontribusiAwal, nilai, tentukanJalur } from '../nilai'
 
 const baca = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
@@ -61,6 +63,21 @@ describe('jalur dan faktor', () => {
     expect(cariPembanding(0.001, berkas.metrik)).toEqual({ dari: 0, sampai: desil[0].sampaiPd, macet: desil[0].macet })
     expect(cariPembanding(desil[4].sampaiPd, berkas.metrik)).toEqual({ dari: desil[3].sampaiPd, sampai: desil[4].sampaiPd, macet: desil[4].macet })
     expect(cariPembanding(0.9, berkas.metrik)).toEqual({ dari: desil[8].sampaiPd, sampai: null, macet: desil[9].macet })
+  })
+
+  it('menandai data yang menaikkan risiko, sejalan dengan daftar alasan', () => {
+    const tanda = CONTOH.map((c) => nilai(periksa(c.formulir, berkas.konstanta).isian!, berkas).berisiko.sort())
+    expect(tanda[0]).toEqual([]) // Nadia
+    expect(tanda[1]).toEqual(['dti', 'int_rate', 'sub_grade']) // Bimo
+    expect(tanda[2]).toEqual(expect.arrayContaining(['dti', 'inq_last_6mths', 'int_rate', 'purpose', 'sub_grade'])) // Raka
+
+    for (const a of acuan) {
+      const kolom = kolomBerisiko(berkas.model, a.kontribusi)
+      if (!kelompokkan(berkas.model, a.kontribusi).some((f) => f.nilai >= FAKTOR_SEDANG)) expect(kolom).toEqual([])
+      for (const k of kolom) expect(Object.keys(a.isian)).toContain(k)
+      // Catatan yang bersih tidak boleh ikut ditandai.
+      for (const k of ['delinq_2yrs', 'pub_rec', 'inq_last_6mths'] as const) if (a.isian[k] === 0) expect(kolom).not.toContain(k)
+    }
   })
 
   it('menampilkan paling banyak tiga faktor per arah', () => {

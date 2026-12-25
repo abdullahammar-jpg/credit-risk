@@ -1,4 +1,4 @@
-import type { Faktor, Model } from './jenis'
+import type { Faktor, Isian, Model } from './jenis'
 
 const KELOMPOK: Record<string, string[]> = {
   'Rate and sub-grade': ['int_rate', 'sub_grade_num', 'bunga_relatif'],
@@ -36,4 +36,25 @@ export function kelompokkan(model: Model, kontribusi: number[]): Faktor[] {
     total.set(nama, (total.get(nama) ?? 0) + kontribusi[i])
   })
   return [...total].map(([nama, nilai]) => ({ nama, nilai }))
+}
+
+/** Fitur turunan dikembalikan ke data yang diisi analis. Yang tidak tercantum namanya sudah sama. */
+const ASAL: Record<string, keyof Isian> = {
+  bunga_relatif: 'int_rate', sub_grade_num: 'sub_grade', dti_total: 'dti', pinjaman_per_gaji: 'loan_amnt', installment: 'loan_amnt',
+  cicilan_per_gaji: 'loan_amnt', sisa_gaji: 'annual_inc', utang_kartu_per_gaji: 'revol_bal', porsi_akun_aktif: 'open_acc', kerja_kosong: 'lama_kerja',
+}
+/** Batas "moderate" pada daftar alasan, dan andil terkecil satu data di dalam faktornya. */
+export const FAKTOR_SEDANG = 0.1
+const ANDIL_TERKECIL = 0.05
+
+/** Data di balik faktor yang menaikkan risiko setidaknya "moderate", supaya sejalan dengan daftar alasan. */
+export function kolomBerisiko(model: Model, kontribusi: number[]): (keyof Isian)[] {
+  const kuat = new Set(kelompokkan(model, kontribusi).filter((f) => f.nilai >= FAKTOR_SEDANG).map((f) => f.nama))
+  const andil = new Map<keyof Isian, number>()
+  model.fitur.forEach((f, i) => {
+    if (f === 'interval' || !kuat.has(namaFaktor(f))) return
+    const kolom = ASAL[f] ?? (f.split('=')[0] as keyof Isian)
+    andil.set(kolom, (andil.get(kolom) ?? 0) + kontribusi[i])
+  })
+  return [...andil].filter(([, v]) => v >= ANDIL_TERKECIL).map(([k]) => k)
 }

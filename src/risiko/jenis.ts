@@ -79,6 +79,8 @@ export interface Faktor {
 }
 
 export interface Hasil {
+  /** Data pengajuan yang jelas menaikkan risiko nasabah ini. */
+  berisiko: (keyof Isian)[]
   pd12: number
   pd36: number
   skor: number

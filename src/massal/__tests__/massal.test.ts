@@ -131,7 +131,7 @@ describe('kesesuaian dengan Python', () => {
     })
   })
   it('penilaian ringkas sama dengan penilaian lengkap', () => {
-    const { menaikkan: _a, menurunkan: _b, ...ringkas } = nilai(acuan[0].isian, berkas)
+    const { menaikkan: _a, menurunkan: _b, berisiko: _c, ...ringkas } = nilai(acuan[0].isian, berkas)
     expect(nilaiRingkas(acuan[0].isian, berkas)).toEqual(ringkas)
   })
 })
