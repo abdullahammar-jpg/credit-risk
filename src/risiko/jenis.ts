@@ -92,4 +92,6 @@ export interface Hasil {
   pembanding: { dari: number; sampai: number | null; macet: number }
   menaikkan: Faktor[]
   menurunkan: Faktor[]
+  /** Yang perlu dicek analis, dari faktor terkuat. Kosong untuk Approve. */
+  saran: string[]
 }

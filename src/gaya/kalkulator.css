@@ -126,6 +126,9 @@
 .alasan-naik li i { background: linear-gradient(90deg, #a62a45, #f4607a 70%, #e04f6a); }
 @keyframes alasan-tumbuh { from { transform: scaleX(0); } }
 
+.hasil-saran { display: grid; gap: 1.5rem; }
+.hasil-saran ul { display: grid; gap: 1rem; max-width: 44ch; margin: 0; padding: 0; list-style: none; font-size: clamp(1.1875rem, 1.7vw, 1.375rem); line-height: 1.4; letter-spacing: -.01em; text-wrap: balance; }
+
 .hasil-serupa { display: grid; gap: 2rem; }
 .hasil-serupa .titik { max-width: 17rem; } .hasil-serupa .titik-macet { fill: var(--pink-tua); }
 .hasil-nyata { max-width: 30ch; margin-top: 1.25rem; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.35; letter-spacing: -.015em; }
@@ -193,7 +196,7 @@
   .alasan-turun { padding-right: 1.75rem; } .alasan-naik { padding-left: 1.75rem; border-left: 1px solid var(--tinta); }
   .alasan-turun h4 { text-align: right; } .alasan-turun li { grid-template-columns: auto 1fr; } .alasan-turun li > span:first-child { grid-area: 1 / 2; text-align: right; } .alasan-turun .alasan-kuat { grid-area: 1 / 1; }
   .alasan-turun li i { justify-self: end; margin-right: -1.75rem; border-radius: 99px 0 0 99px; transform-origin: right; background: linear-gradient(270deg, var(--hijau-tua), #a9b384 70%, #8d9868); } .alasan-naik li i { margin-left: -1.75rem; }
-  .hasil-serupa { grid-template-columns: minmax(0, 17rem) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .hasil-serupa, .hasil-saran { grid-template-columns: minmax(0, 17rem) 1fr; gap: clamp(2rem, 6vw, 5rem); } .hasil-serupa { align-items: center; }
 }
 @media (min-width: 60rem) {
   .kal { flex-direction: row; }

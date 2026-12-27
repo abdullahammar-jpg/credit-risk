@@ -50,6 +50,9 @@ test('ketiga contoh sampai ke hasil yang berbeda', async ({ page }) => {
   for (const [nama, jalur] of [['Nadia', 'Approve'], ['Bimo', 'Review'], ['Raka', 'Decline']]) {
     await page.getByRole('button', { name: nama }).click()
     await expect(putusan(page)).toHaveText(`Recommendation: ${jalur}`)
+    const saran = page.locator('.hasil-saran')
+    if (jalur === 'Approve') await expect(saran).toHaveCount(0)
+    else await expect(saran.getByRole('listitem')).toHaveCount(jalur === 'Review' ? 2 : 3)
     if (jalur !== 'Decline') await page.getByRole('button', { name: 'New applicant' }).click()
   }
   await expect(hasil(page)).toContainText('The final decision still belongs to an analyst')

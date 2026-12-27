@@ -160,6 +160,7 @@ Angka di atas hanya contoh tampilan.
 - **Tolak:** selalu disertai kalimat bahwa ini rekomendasi, dan keputusan akhir ada pada analis.
 - **Kenyataan pembanding:** tingkat macet 12 bulan pada kelompok sepersepuluh data uji 2017 dengan PD serupa. Untuk PD 36 bulan, tampil keterangan bahwa kenyataannya belum teramati pada 2017.
 - **Alasan:** maksimal tiga faktor yang menaikkan dan tiga yang menurunkan risiko, dibanding rata-rata. Fitur turunan digabung ke faktor yang dikenal analis. Ada keterangan bahwa faktor ini bukan sebab-akibat.
+- **Yang perlu dicek ("What to check next"):** hanya untuk Review dan Decline, maksimal tiga saran dari faktor yang menaikkan risiko setidaknya "moderate". Aturannya ditulis sendiri di `src/risiko/saran.ts`, bukan keluaran model. Saran mengecilkan pinjaman tidak dipakai: di data uji putusannya bisa membaik, tetapi peluang gagal bayarnya hampir tidak turun.
 - **Perubahan isian:** hasil lama ditandai "belum diperbarui" sampai dihitung ulang.
 
 ## 6. Warna dan gaya

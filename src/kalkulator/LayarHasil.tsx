@@ -79,6 +79,13 @@ function Rincian({ hasil, berkas, diam, penanda }: { hasil: Hasil; berkas: Berka
         </p>
       </div>
 
+      {hasil.saran.length > 0 && (
+        <div className="hasil-bagian hasil-saran">
+          <h3>What to check next</h3>
+          <ul>{hasil.saran.map((s) => <li key={s}>{s}</li>)}</ul>
+        </div>
+      )}
+
       <div className="hasil-bagian hasil-serupa">
         <SeratusTitik key={pembanding.macet} macet={pembanding.macet} />
         <div>
